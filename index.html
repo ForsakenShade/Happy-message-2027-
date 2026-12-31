@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027 ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes / Dancing Script for cursive English & Cairo for Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        cursive: ['Dancing Script', 'Great Vibes', 'cursive'],
+                    },
+                    colors: {
+                        burgundyDark: '#1f0307',
+                        burgundyMain: '#38070e',
+                        burgundyText: '#6d131f',
+                        creamPaper: '#f7f1d9',
+                        creamLight: '#fcf8e8',
+                        sepiaText: '#4a3525',
+                        goldAccent: '#d9b98b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top center, #460a13 0%, #38070e 45%, #1f0307 100%);
+            min-height: 100vh;
+            color: #f7f1d9;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Snow Canvas Overlay */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Envelope Styling */
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            aspect-ratio: 1.48 / 1;
+            perspective: 1000px;
+            filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.55));
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #fbf6e3 0%, #efe6c8 100%);
+            border-radius: 6px;
+            overflow: visible;
+            box-shadow: inset 0 0 25px rgba(139, 107, 68, 0.18);
+        }
+
+        /* Left & Right side folds */
+        .envelope-body::before,
+        .envelope-body::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            z-index: 2;
+        }
+
+        .envelope-body::before {
+            left: 0;
+            border-left: 170px solid #f0e6c7;
+            border-top: 115px solid transparent;
+            border-bottom: 115px solid transparent;
+            opacity: 0.5;
+        }
+
+        .envelope-body::after {
+            right: 0;
+            border-right: 170px solid #eadfb9;
+            border-top: 115px solid transparent;
+            border-bottom: 115px solid transparent;
+            opacity: 0.5;
+        }
+
+        /* Top Flap */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 62%;
+            background: linear-gradient(180deg, #fdf9eb 0%, #efe4c1 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 4;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .envelope-flap-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 64%;
+            background: rgba(120, 90, 55, 0.16);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(160deg);
+        }
+
+        /* Wax Seal */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 58px;
+            height: 58px;
+            z-index: 6;
+            cursor: pointer;
+            transition: transform 0.3s ease, opacity 0.5s ease;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+        }
+
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.7);
+        }
+
+        /* Shake animation for wrong password */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Scalloped Lace Vintage Card */
+        .lace-card-outer {
+            position: relative;
+            background-color: #f4edd3;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            /* Scalloped lace border using radial gradients */
+            background-image:
+                radial-gradient(circle at 12px 0, transparent 7px, #f7f1d9 7.5px),
+                radial-gradient(circle at 12px 100%, transparent 7px, #f7f1d9 7.5px),
+                radial-gradient(circle at 0 12px, transparent 7px, #f7f1d9 7.5px),
+                radial-gradient(circle at 100% 12px, transparent 7px, #f7f1d9 7.5px);
+            background-size: 24px 24px;
+            background-position: 0 0, 0 0, 0 0, 0 0;
+        }
+
+        /* Authentic perforated lace inner frame */
+        .lace-card-inner {
+            background-color: #f7f1d9;
+            border: 2px dashed rgba(153, 128, 92, 0.35);
+            outline: 6px solid rgba(255, 250, 232, 0.65);
+            outline-offset: -10px;
+            border-radius: 6px;
+            position: relative;
+            box-shadow: inset 0 0 30px rgba(139, 107, 68, 0.14);
+        }
+
+        /* Screen transitions */
+        .screen {
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .screen-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.95) translateY(15px);
+            display: none !important;
+        }
+
+        /* ============================================ */
+        /* Screen 3: Swipeable Memories Card Stack      */
+        /* ============================================ */
+        .card-stack {
+            position: relative;
+            width: 100%;
+            max-width: 310px;
+            aspect-ratio: 3 / 4;
+            margin: 0 auto;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .memory-card {
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #f5edd4;
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(217, 185, 139, 0.3);
+            cursor: grab;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+            will-change: transform, opacity;
+            transform-origin: center bottom;
+        }
+
+        .memory-card:active {
+            cursor: grabbing;
+        }
+
+        .memory-card.dragging {
+            transition: none !important;
+        }
+
+        .memory-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            display: block;
+        }
+
+        .memory-caption {
+            position: absolute;
+            inset-inline: 0;
+            bottom: 0;
+            padding: 36px 16px 16px;
+            background: linear-gradient(to top, rgba(22, 4, 7, 0.88) 0%, rgba(22, 4, 7, 0.45) 55%, transparent 100%);
+            color: #fdf6e3;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-align: center;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+        }
+
+        .wax-seal-btn {
+            width: 56px;
+            height: 56px;
+            cursor: pointer;
+            transition: transform 0.25s ease;
+            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+        }
+
+        .wax-seal-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .wax-seal-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* ============================================ */
+        /* Live Relationship Counter ("بقالنا سوا")      */
+        /* ============================================ */
+        .counter-box {
+            background: rgba(36, 4, 8, 0.52);
+            border: 1px solid rgba(212, 175, 106, 0.35);
+            border-radius: 16px;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38), inset 0 0 18px rgba(212, 175, 106, 0.06);
+        }
+
+        .special-date-card {
+            background: rgba(36, 4, 8, 0.45);
+            border: 1px solid rgba(212, 175, 106, 0.25);
+            border-radius: 14px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-screen px-4 py-8">
+
+    <!-- Falling Snow Canvas -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Background Music Audio & Floating Toggle Button with Volume Slider -->
+    <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+    <div class="fixed top-4 right-4 z-50 flex items-center gap-2 bg-burgundyDark/75 border border-goldAccent/60 rounded-full px-2 py-1.5 shadow-lg backdrop-blur-md">
+        <button
+            id="music-toggle"
+            type="button"
+            onclick="toggleMusic()"
+            aria-label="تشغيل أو إيقاف الموسيقى"
+            title="تشغيل / إيقاف الموسيقى"
+            class="w-8 h-8 rounded-full text-goldAccent flex items-center justify-center hover:bg-goldAccent/20 active:scale-95 transition-all cursor-pointer shrink-0"
+        >
+            <!-- Playing Icon (shown when music is on) -->
+            <svg id="icon-music-on" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+            </svg>
+            <!-- Muted Icon (shown when music is off) -->
+            <svg id="icon-music-off" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+            </svg>
+        </button>
+
+        <!-- Volume Control Slider -->
+        <input
+            id="volume-slider"
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.65"
+            oninput="setMusicVolume(this.value)"
+            aria-label="التحكم في مستوى الصوت"
+            title="مستوى الصوت"
+            dir="ltr"
+            class="w-16 sm:w-20 h-1.5 accent-[#d9b98b] bg-creamPaper/25 rounded-lg cursor-pointer"
+        />
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 1: THE LOCKED ENVELOPE                -->
+    <!-- ============================================ -->
+    <section id="screen-envelope" class="screen relative z-10 flex flex-col items-center justify-center w-full max-w-md py-6">
+        
+        <!-- Envelope Component -->
+        <div id="envelope-box" class="envelope-wrapper mb-12">
+            <!-- Snow Cap resting along the top edge -->
+            <svg class="absolute -top-[13px] -left-[6px] w-[calc(100%+12px)] h-8 z-10 pointer-events-none drop-shadow-md" viewBox="0 0 360 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 14C5 7 15 2 28 3C35 1 47 1 56 4C66 1 82 2 92 5C105 1 124 2 136 5C148 1 168 1 182 4C198 1 215 2 228 5C242 1 262 1 275 4C290 1 308 2 320 5C332 2 346 4 352 10C357 14 354 19 348 19H318C316 25 313 31 310 31C307 31 305 24 304 19H242C240 24 238 28 235 28C232 28 230 23 229 19H198C196 27 193 33 190 33C187 33 185 26 184 19H162C160 23 158 27 155 27C152 27 150 23 149 19H72C70 26 67 32 64 32C61 32 58 25 57 19H14C8 19 5 17 5 14Z" fill="#FFFFFF"/>
+                <path d="M14 19H57C58 25 61 32 64 32C67 32 70 26 72 19H149C150 23 152 27 155 27C158 27 160 23 162 19H184C185 26 187 33 190 33C193 33 196 27 198 19H229C230 23 232 28 235 28C238 28 240 24 242 19H304C305 24 307 31 310 31C313 31 316 25 318 19H348C346 21 340 21 335 21H20C16 21 14 20 14 19Z" fill="#E6EEF7" opacity="0.7"/>
+            </svg>
+
+            <div class="envelope-body">
+                <!-- Flap shadow border -->
+                <div class="envelope-flap-border"></div>
+                
+                <!-- Top Triangle Flap -->
+                <div class="envelope-flap flex items-start justify-center pt-7 sm:pt-9">
+                    <span class="font-cursive text-burgundyText text-3xl sm:text-4xl font-bold tracking-wide select-none drop-shadow-sm" dir="ltr">
+                        happy new year
+                    </span>
+                </div>
+
+                <!-- Burgundy Floral Wax Seal -->
+                <div class="wax-seal" onclick="checkPassword()" title="افتحي الرسالة">
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <defs>
+                            <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#8b1c2c"/>
+                                <stop offset="55%" stop-color="#5c0b16"/>
+                                <stop offset="100%" stop-color="#36040a"/>
+                            </radialGradient>
+                        </defs>
+                        <!-- Organic wax blob -->
+                        <path d="M50 4 C68 2, 86 12, 92 28 C98 44, 96 64, 86 78 C74 94, 54 98, 36 94 C18 90, 6 74, 5 54 C4 34, 14 14, 32 8 C38 6, 44 5, 50 4 Z" fill="url(#waxGrad)"/>
+                        <!-- Inner rim -->
+                        <circle cx="50" cy="50" r="34" fill="none" stroke="#3a050b" stroke-width="3" opacity="0.6"/>
+                        <circle cx="50" cy="50" r="31" fill="none" stroke="#a63645" stroke-width="1" opacity="0.4"/>
+                        <!-- Floral embossed center -->
+                        <g fill="#731321" stroke="#3d050c" stroke-width="1">
+                            <ellipse cx="50" cy="36" rx="7" ry="11" transform="rotate(0 50 50)"/>
+                            <ellipse cx="50" cy="36" rx="7" ry="11" transform="rotate(60 50 50)"/>
+                            <ellipse cx="50" cy="36" rx="7" ry="11" transform="rotate(120 50 50)"/>
+                            <ellipse cx="50" cy="36" rx="7" ry="11" transform="rotate(180 50 50)"/>
+                            <ellipse cx="50" cy="36" rx="7" ry="11" transform="rotate(240 50 50)"/>
+                            <ellipse cx="50" cy="36" rx="7" ry="11" transform="rotate(300 50 50)"/>
+                        </g>
+                        <circle cx="50" cy="50" r="7" fill="#47070f"/>
+                        <circle cx="48" cy="48" r="2" fill="#b34957" opacity="0.6"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Minimal Password Input Line -->
+        <form id="input-container" class="w-full max-w-[290px] flex flex-col items-center" onsubmit="handlePasswordSubmit(event)" novalidate>
+            <div class="relative w-full flex items-center border-b border-goldAccent/60 pb-2">
+                <input
+                    id="password-input"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="4"
+                    placeholder="2027"
+                    dir="ltr"
+                    autocomplete="off"
+                    class="w-full bg-transparent text-center font-cursive text-2xl sm:text-3xl tracking-[0.35em] text-goldAccent placeholder:text-goldAccent/30 focus:outline-none pr-10"
+                />
+                <!-- Circular Arrow Submit Button -->
+                <button
+                    type="submit"
+                    aria-label="دخول"
+                    class="absolute right-0 w-9 h-9 rounded-full border border-goldAccent/60 flex items-center justify-center text-goldAccent hover:bg-goldAccent/20 active:scale-95 transition-all cursor-pointer"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                </button>
+            </div>
+            <!-- Hint / Error Message -->
+            <p id="password-hint" class="mt-3 text-sm text-creamPaper/80 h-5 transition-opacity duration-300 opacity-0">
+                اكتبي السنة الجديدة (2027) ✨
+            </p>
+        </form>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 2: THE LACE CARD LETTER               -->
+    <!-- ============================================ -->
+    <main id="screen-letter" class="screen screen-hidden relative z-10 flex flex-col items-center justify-center w-full max-w-md py-4">
+        
+        <!-- Vintage Scalloped Lace Card -->
+        <div class="lace-card-outer w-full">
+            
+            <!-- Holly Leaves & Red Berries SVG (Top-Left Corner) -->
+            <svg class="absolute -top-7 -left-6 w-24 h-24 z-20 drop-shadow-lg pointer-events-none" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Stem -->
+                <path d="M52 55 L42 82" stroke="#4a2e19" stroke-width="3" stroke-linecap="round"/>
+                <!-- Leaf 1 (Up) -->
+                <path d="M50 48 C40 35, 30 22, 46 8 C54 18, 66 26, 62 46 Z" fill="#1e4620" stroke="#133015" stroke-width="1.5"/>
+                <path d="M48 45 L47 16" stroke="#3b6e3e" stroke-width="1.2"/>
+                <!-- Leaf 2 (Left) -->
+                <path d="M48 52 C32 54, 18 48, 8 34 C22 30, 34 28, 50 44 Z" fill="#27592a" stroke="#133015" stroke-width="1.5"/>
+                <path d="M46 49 L18 37" stroke="#48824b" stroke-width="1.2"/>
+                <!-- Leaf 3 (Right-Down) -->
+                <path d="M56 50 C70 50, 84 62, 86 78 C72 72, 60 66, 52 54 Z" fill="#1b3e1d" stroke="#133015" stroke-width="1.5"/>
+                <path d="M55 53 L78 71" stroke="#366639" stroke-width="1.2"/>
+                <!-- Red Berries -->
+                <circle cx="48" cy="46" r="7" fill="#c9182b"/>
+                <circle cx="46" cy="44" r="2" fill="#ff7584"/>
+                <circle cx="59" cy="49" r="7" fill="#a81121"/>
+                <circle cx="57" cy="47" r="2" fill="#ff5e70"/>
+                <circle cx="52" cy="57" r="6.5" fill="#d91e32"/>
+                <circle cx="50" cy="55" r="2" fill="#ff8592"/>
+            </svg>
+
+            <!-- Small Decorated Christmas Tree SVG (Bottom-Right Corner) -->
+            <svg class="absolute -bottom-6 -right-5 w-24 h-28 z-20 drop-shadow-xl pointer-events-none" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Pot -->
+                <path d="M36 96 L64 96 L60 114 L40 114 Z" fill="#7a1622"/>
+                <rect x="34" y="92" width="32" height="6" rx="2" fill="#590c15"/>
+                <!-- Tree Tiers -->
+                <path d="M50 18 L24 52 L76 52 Z" fill="#1e4620"/>
+                <path d="M50 34 L18 72 L82 72 Z" fill="#183b1a"/>
+                <path d="M50 52 L14 93 L86 93 Z" fill="#133015"/>
+                <!-- Star on Top -->
+                <path d="M50 6 L53 14 L61 14 L55 19 L57 27 L50 22 L43 27 L45 19 L39 14 L47 14 Z" fill="#ffd166"/>
+                <!-- Gold Ornaments -->
+                <circle cx="46" cy="38" r="3" fill="#ffd166"/>
+                <circle cx="56" cy="46" r="2.5" fill="#ff4d6d"/>
+                <circle cx="38" cy="60" r="3.2" fill="#ffd166"/>
+                <circle cx="60" cy="64" r="3" fill="#e9c46a"/>
+                <circle cx="48" cy="78" r="3.5" fill="#ff4d6d"/>
+                <circle cx="30" cy="82" r="2.8" fill="#ffd166"/>
+                <circle cx="68" cy="84" r="3" fill="#ffd166"/>
+            </svg>
+
+            <!-- Inner Card Content -->
+            <div class="lace-card-inner px-6 py-9 sm:px-8 sm:py-10 text-center">
+                <h1 class="font-cursive text-burgundyText text-4xl sm:text-5xl font-bold mb-6 tracking-wide" dir="ltr">
+                    my fav person
+                </h1>
+
+                <div id="letter-message-container" class="font-arabic text-sepiaText text-base sm:text-[17px] leading-[2] font-medium space-y-4">
+                    <!-- سيتم تعبئة الرسالة تلقائياً من المتغير USER_MESSAGE -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Action Pill Button ("Our memories ->") -->
+        <div class="mt-8 flex flex-col items-center gap-4">
+            <button
+                onclick="showMemories()"
+                class="px-9 py-2.5 rounded-full border border-goldAccent/70 text-goldAccent font-cursive text-2xl sm:text-[26px] tracking-wide hover:bg-goldAccent/15 active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
+                dir="ltr"
+            >
+                <span>Our memories</span>
+                <span class="text-xl font-sans">→</span>
+            </button>
+
+            <!-- Subtle Replay/Lock Button -->
+            <button
+                onclick="lockEnvelope()"
+                class="text-xs text-creamPaper/50 hover:text-creamPaper/90 transition-colors cursor-pointer"
+            >
+                ↺ قفل الظرف من تاني
+            </button>
+        </div>
+    </main>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 3: SWIPEABLE MEMORIES CARD STACK      -->
+    <!-- ============================================ -->
+    <section id="screen-memories" class="screen screen-hidden relative z-10 flex flex-col items-center justify-center w-full max-w-md py-4 px-2">
+        <!-- Gold Arabic Title -->
+        <h2 class="font-arabic text-goldAccent text-2xl sm:text-3xl font-semibold tracking-wide mb-5 drop-shadow">
+            ذكرياتنا سوا
+        </h2>
+
+        <!-- Stacked Draggable Photo Deck -->
+        <div id="card-stack" class="card-stack"></div>
+
+        <!-- Live Counter & Hint -->
+        <div class="mt-6 flex flex-col items-center gap-1">
+            <p id="memory-counter" class="font-cursive text-goldAccent text-2xl tracking-widest" dir="ltr">
+                1 / 5
+            </p>
+            <p class="font-cursive text-goldAccent/75 text-lg tracking-wide" dir="ltr">
+                tap or swipe
+            </p>
+        </div>
+
+        <!-- Wax Seal Button (Tap to return to the lace letter card) -->
+        <button type="button" onclick="backToLetter()" aria-label="العودة للرسالة" class="wax-seal-btn mt-4" title="العودة للرسالة">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+                <defs>
+                    <radialGradient id="waxGradMem" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#8b1c2c"/>
+                        <stop offset="55%" stop-color="#5c0b16"/>
+                        <stop offset="100%" stop-color="#36040a"/>
+                    </radialGradient>
+                </defs>
+                <path d="M50 4 C68 2, 86 12, 92 28 C98 44, 96 64, 86 78 C74 94, 54 98, 36 94 C18 90, 6 74, 5 54 C4 34, 14 14, 32 8 C38 6, 44 5, 50 4 Z" fill="url(#waxGradMem)"/>
+                <circle cx="50" cy="50" r="34" fill="none" stroke="#3a050b" stroke-width="3" opacity="0.6"/>
+                <circle cx="50" cy="50" r="31" fill="none" stroke="#a63645" stroke-width="1" opacity="0.4"/>
+                <g fill="#731321" stroke="#3d050c" stroke-width="1">
+                    <ellipse cx="50" cy="36" rx="7" ry="11" transform="rotate(0 50 50)"/>
+                    <ellipse cx="50" cy="36" rx="7" ry="11" transform="rotate(60 50 50)"/>
+                    <ellipse cx="50" cy="36" rx="7" ry="11" transform="rotate(120 50 50)"/>
+                    <ellipse cx="50" cy="36" rx="7" ry="11" transform="rotate(180 50 50)"/>
+                    <ellipse cx="50" cy="36" rx="7" ry="11" transform="rotate(240 50 50)"/>
+                    <ellipse cx="50" cy="36" rx="7" ry="11" transform="rotate(300 50 50)"/>
+                </g>
+                <circle cx="50" cy="50" r="7" fill="#47070f"/>
+                <circle cx="48" cy="48" r="2" fill="#b34957" opacity="0.6"/>
+            </svg>
+        </button>
+
+        <!-- Action Controls: Back to Letter + Upload Own Photos -->
+        <div class="mt-6 flex items-center gap-4">
+            <button
+                onclick="backToLetter()"
+                class="px-5 py-1.5 rounded-full border border-goldAccent/50 text-goldAccent/90 text-sm hover:bg-goldAccent/15 transition-all cursor-pointer"
+            >
+                الرسالة ←
+            </button>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- Live Relationship Counter ("بقالنا سوا")      -->
+        <!-- ============================================ -->
+        <div class="w-full mt-12 pt-2 flex flex-col items-center text-center">
+            <h3 class="font-arabic text-goldAccent text-2xl sm:text-3xl font-semibold tracking-wide mb-6 drop-shadow">
+                بقالنا سوا
+            </h3>
+
+            <!-- 4 Live Counter Cards (LTR order to match reference: DAYS | HOURS | MINS | SECS) -->
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-3 w-full max-w-[360px]" dir="ltr">
+                <div class="counter-box py-3.5 px-1.5 flex flex-col items-center justify-center">
+                    <span id="count-days" class="font-cursive italic text-goldAccent text-3xl sm:text-4xl font-bold leading-none">0</span>
+                    <span class="font-arabic text-[11px] sm:text-xs tracking-[0.14em] text-creamPaper/75 mt-2 italic">DAYS</span>
+                </div>
+                <div class="counter-box py-3.5 px-1.5 flex flex-col items-center justify-center">
+                    <span id="count-hours" class="font-cursive italic text-goldAccent text-3xl sm:text-4xl font-bold leading-none">0</span>
+                    <span class="font-arabic text-[11px] sm:text-xs tracking-[0.14em] text-creamPaper/75 mt-2 italic">HOURS</span>
+                </div>
+                <div class="counter-box py-3.5 px-1.5 flex flex-col items-center justify-center">
+                    <span id="count-mins" class="font-cursive italic text-goldAccent text-3xl sm:text-4xl font-bold leading-none">0</span>
+                    <span class="font-arabic text-[11px] sm:text-xs tracking-[0.14em] text-creamPaper/75 mt-2 italic">MINS</span>
+                </div>
+                <div class="counter-box py-3.5 px-1.5 flex flex-col items-center justify-center">
+                    <span id="count-secs" class="font-cursive italic text-goldAccent text-3xl sm:text-4xl font-bold leading-none">0</span>
+                    <span class="font-arabic text-[11px] sm:text-xs tracking-[0.14em] text-creamPaper/75 mt-2 italic">SECS</span>
+                </div>
+            </div>
+
+            <p class="font-cursive italic text-goldAccent text-xl sm:text-2xl mt-6 tracking-wide" dir="ltr">
+                since 29 January 2026
+            </p>
+            <p class="font-arabic text-creamPaper/80 text-sm sm:text-base mt-2">
+                ربنا يخليكي ليا يا احن أحلي صدفه حصلتلي ف حياتي كلها 🫂💗
+            </p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- Special Dates ("تواريخ مش هننساها")           -->
+        <!-- ============================================ -->
+        <div class="w-full mt-12 pb-8 flex flex-col items-center text-center">
+            <h3 class="font-arabic text-goldAccent text-2xl sm:text-3xl font-semibold tracking-wide mb-5 drop-shadow">
+                تواريخ مش هننساها
+            </h3>
+            <div id="special-dates-list" class="w-full max-w-[340px] space-y-3">
+                <!-- يتم تعبئتها تلقائياً من المصفوفة SPECIAL_DATES -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ============================================
+        // هنا تقدر تعدّل الرسالة الأساسية بكل سهولة
+        // ============================================
+        const USER_MESSAGE = `جوجتي قلب بابا 🫂💗
+بمناسبة إن باقي يومين على بداية 2027، عايز أقولك إن نفسي السنة الجديدة تبدأ وإنتي جنبي، وتفضلي معايا في كل سنة جاية 🥺❤️
+
+نفسي كل سنة تعدي علينا نكون أقرب لبعض، وأكثر حب وتفاهم، ونفضل دايمًا سند لبعض مهما قابلتنا ظروف أو عدت علينا أيام صعبة 🫂❤️
+
+وجودك في حياتي من أجمل الحاجات اللي حصلتلي، ومن النعم اللي بحمد ربنا عليها، وفرحتي بيكي مش محتاجة مناسبة ولا كلام كتير عشان أوصفهالك. إنتي من أجمل تفاصيل أيامي، ونفسي أشوفك دايمًا مبسوطة ومرتاحة، وتحققي كل اللي بتتمنيه، وأكون دايمًا سبب في ضحكتك وراحتك مش زعلك 🤍🦋
+
+وعايزك تعرفي إن مهما كانت الأيام صعبة، ومهما تعبتي أو حسّيتي إن الدنيا تقيلة عليكي، أنا جنبك ومش لازم تكوني قوية طول الوقت. خدي وقتك وارتاحي، ومتشيليش هم أي حاجة لوحدك. نفسي أطمن قلبك وأكون مصدر راحة وأمان ليكي، وخصوصًا الفترة الجاية. وربنا يقومك بالسلامة، وتعدي العملية على خير، وأشوفك بأحسن حال وأنتي مبسوطة وبصحتك يا رب 🥺🫂💗
+
+يا رب السنة الجديدة تشيل لينا معاها كل الخير، وتكون بداية لأيام أحلى وأهدى، وتحقق لينا الأحلام اللي نفسنا فيها، وتفضل قلوبنا قريبة من بعض مهما حصل، ونفضل نعدي كل حاجة بإيد بعض ❤️🙌🏻
+
+كل سنة وإنتي حبيبتي وأجمل حاجة في أيامي، وكل سنة وإنتي بخير وراحة وسعادة. ويا رب أفضل أقولك كل سنة وإنتي معايا لسنين وسنين، وأفضل أختارك من بين كل الناس في كل مرة. بحبك يا جومانه ❤️🫂♾️`;
+
+        const USER_MESSAGE_LINES = USER_MESSAGE.split('\n').filter(line => line.trim() !== '');
+
+        let MEMORIES = [
+            { src: 'https://i.postimg.cc/bNWcqTVw/Whats-App-Image-2026-12-31-at-2-36-35-AM-(4).jpg', caption: 'جوجت قلبي وحته من روحي ❤️' },
+            { src: 'https://i.postimg.cc/4NqkX52N/Whats-App-Image-2026-12-31-at-2-36-35-AM-(3).jpg', caption: 'الواد حمودتشك المرتشي ❤️😊' },
+            { src: 'https://i.postimg.cc/152hyH7R/Whats-App-Image-2026-12-31-at-2-36-35-AM-(5).jpg', caption: 'دي ليا 😉' },
+            { src: 'https://i.postimg.cc/MKN2zD3G/Whats-App-Image-2026-12-31-at-2-36-35-AM-(6).jpg', caption: 'ودي ليكي عشان نبقي ماتشي ماتشي 🥰❤️' },
+            { src: 'https://i.postimg.cc/wBWnbQNh/Whats-App-Image-2026-12-31-at-2-36-35-AM-(7).jpg', caption: 'ويا رب كل سنة وإحنا مع بعض 🤍' }
+        ];
+
+        const SPECIAL_DATES = [
+            { date: '29 يناير 2026', title: 'اليوم اللي عرفتك فيه وبدأت أجمل حكاية ❤️' },
+            { date: '31 ديسمبر 2026', title: 'آخر يوم في السنة وإحنا سوا ✨' },
+            { date: '1 يناير 2027', title: 'أول سنة جديدة تبدأ وإنتي جنبي ♾️' }
+        ];
+
+        // Fill letter message
+        const messageContainer = document.getElementById('letter-message-container');
+        if (messageContainer) {
+            messageContainer.innerHTML = USER_MESSAGE_LINES.map(line => `<p>${line}</p>`).join('');
+        }
+
+        // ============================================
+        // Falling Snow, Hearts & Roses Canvas
+        // ============================================
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        let flakes = [];
+
+        function resizeCanvas() {
+            if (!canvas) return;
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initSnow();
+        }
+
+        function initSnow() {
+            flakes = [];
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / 13000), 90);
+            const heartColors = ['#ff5e78', '#e63946', '#ff8fa3', '#d9b98b'];
+            for (let i = 0; i < count; i++) {
+                const rand = Math.random();
+                let type = 'snow';
+                if (rand > 0.85) {
+                    type = 'rose';
+                } else if (rand > 0.65) {
+                    type = 'heart';
+                }
+
+                flakes.push({
+                    type,
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: type === 'snow' ? Math.random() * 2.5 + 1 : Math.random() * 6 + 9,
+                    speedY: type === 'snow' ? Math.random() * 0.7 + 0.35 : Math.random() * 0.65 + 0.4,
+                    speedX: (Math.random() - 0.5) * 0.45,
+                    opacity: type === 'snow' ? Math.random() * 0.65 + 0.25 : Math.random() * 0.45 + 0.45,
+                    isStar: type === 'snow' && Math.random() > 0.75,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.02,
+                    color: heartColors[Math.floor(Math.random() * heartColors.length)]
+                });
+            }
+        }
+
+        function drawHeart(x, y, size, color) {
+            ctx.beginPath();
+            const topCurveHeight = size * 0.3;
+            ctx.moveTo(x, y + topCurveHeight);
+            ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+            ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 2, x, y + size);
+            ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 2, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+            ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+            ctx.closePath();
+            ctx.fillStyle = color;
+            ctx.fill();
+        }
+
+        function drawSnow() {
+            if (!ctx || !canvas) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            flakes.forEach(flake => {
+                ctx.save();
+                ctx.globalAlpha = flake.opacity;
+
+                if (flake.type === 'snow') {
+                    ctx.fillStyle = '#ffffff';
+                    if (flake.isStar) {
+                        ctx.shadowBlur = 6;
+                        ctx.shadowColor = '#ffffff';
+                    }
+                    ctx.beginPath();
+                    ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (flake.type === 'heart') {
+                    ctx.translate(flake.x, flake.y);
+                    ctx.rotate(flake.angle);
+                    ctx.shadowBlur = 6;
+                    ctx.shadowColor = flake.color;
+                    drawHeart(0, -flake.radius / 2, flake.radius, flake.color);
+                } else if (flake.type === 'rose') {
+                    ctx.translate(flake.x, flake.y);
+                    ctx.rotate(flake.angle);
+                    ctx.font = `${flake.radius + 4}px serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('🌹', 0, 0);
+                }
+
+                ctx.restore();
+
+                flake.y += flake.speedY;
+                flake.x += flake.speedX + Math.sin(flake.angle) * 0.15;
+                flake.angle += flake.spin;
+
+                if (flake.y > canvas.height + 20) {
+                    flake.y = -20;
+                    flake.x = Math.random() * canvas.width;
+                }
+                if (flake.x > canvas.width + 20) flake.x = -20;
+                if (flake.x < -20) flake.x = canvas.width + 20;
+            });
+
+            requestAnimationFrame(drawSnow);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        // ============================================
+        // Music Player Controls
+        // ============================================
+        const bgMusic = document.getElementById('bg-music');
+        const iconOn = document.getElementById('icon-music-on');
+        const iconOff = document.getElementById('icon-music-off');
+        const volumeSlider = document.getElementById('volume-slider');
+        let isMusicPlaying = false;
+
+        if (bgMusic && volumeSlider) {
+            bgMusic.volume = parseFloat(volumeSlider.value) || 0.65;
+        }
+
+        function updateMusicIcons() {
+            if (!iconOn || !iconOff) return;
+            if (isMusicPlaying) {
+                iconOn.classList.remove('hidden');
+                iconOff.classList.add('hidden');
+            } else {
+                iconOn.classList.add('hidden');
+                iconOff.classList.remove('hidden');
+            }
+        }
+
+        function playMusic() {
+            if (!bgMusic) return;
+            bgMusic.play().then(() => {
+                isMusicPlaying = true;
+                updateMusicIcons();
+            }).catch(() => {
+                isMusicPlaying = false;
+                updateMusicIcons();
+            });
+        }
+
+        function toggleMusic() {
+            if (!bgMusic) return;
+            if (bgMusic.paused) {
+                playMusic();
+            } else {
+                bgMusic.pause();
+                isMusicPlaying = false;
+                updateMusicIcons();
+            }
+        }
+
+        function setMusicVolume(val) {
+            if (!bgMusic) return;
+            bgMusic.volume = Math.min(1, Math.max(0, parseFloat(val)));
+        }
+
+        // ============================================
+        // Screen 1: Password Unlock (2027 / ٢٠٢٧)
+        // ============================================
+        let isUnlocking = false;
+        const passwordInput = document.getElementById('password-input');
+        const passwordHint = document.getElementById('password-hint');
+        const envelopeBox = document.getElementById('envelope-box');
+        const screenEnvelope = document.getElementById('screen-envelope');
+        const screenLetter = document.getElementById('screen-letter');
+        const screenMemories = document.getElementById('screen-memories');
+
+        function normalizeDigits(str) {
+            const arabicNums = '٠١٢٣٤٥٦٧٨٩';
+            return String(str || '')
+                .replace(/[٠-٩]/g, d => arabicNums.indexOf(d))
+                .trim();
+        }
+
+        function handlePasswordSubmit(event) {
+            if (event) event.preventDefault();
+            checkPassword();
+        }
+
+        function checkPassword() {
+            if (isUnlocking || !passwordInput) return;
+            const value = normalizeDigits(passwordInput.value);
+
+            if (value === '2027') {
+                isUnlocking = true;
+                if (passwordHint) passwordHint.style.opacity = '0';
+                if (envelopeBox) envelopeBox.classList.add('open');
+                playMusic();
+
+                setTimeout(() => {
+                    if (screenEnvelope) screenEnvelope.classList.add('screen-hidden');
+                    if (screenLetter) screenLetter.classList.remove('screen-hidden');
+                    isUnlocking = false;
+                }, 850);
+            } else {
+                if (passwordHint) {
+                    passwordHint.textContent = 'اكتبي السنة الجديدة (2027) ✨';
+                    passwordHint.style.opacity = '1';
+                }
+                const inputContainer = document.getElementById('input-container');
+                if (inputContainer) {
+                    inputContainer.classList.remove('shake');
+                    void inputContainer.offsetWidth;
+                    inputContainer.classList.add('shake');
+                }
+            }
+        }
+
+        // Auto-unlock as soon as user types 2027
+        if (passwordInput) {
+            passwordInput.addEventListener('input', () => {
+                if (normalizeDigits(passwordInput.value) === '2027') {
+                    checkPassword();
+                }
+            });
+        }
+
+        function lockEnvelope() {
+            if (screenLetter) screenLetter.classList.add('screen-hidden');
+            if (screenMemories) screenMemories.classList.add('screen-hidden');
+            if (screenEnvelope) screenEnvelope.classList.remove('screen-hidden');
+            if (envelopeBox) envelopeBox.classList.remove('open');
+            if (passwordInput) passwordInput.value = '';
+        }
+
+        function showMemories() {
+            if (screenLetter) screenLetter.classList.add('screen-hidden');
+            if (screenMemories) screenMemories.classList.remove('screen-hidden');
+            renderCardStack();
+        }
+
+        function backToLetter() {
+            if (screenMemories) screenMemories.classList.add('screen-hidden');
+            if (screenLetter) screenLetter.classList.remove('screen-hidden');
+        }
+
+        // ============================================
+        // Screen 3: Swipeable Memories Card Stack
+        // ============================================
+        let currentIndex = 0;
+
+        function renderCardStack() {
+            const stack = document.getElementById('card-stack');
+            const counter = document.getElementById('memory-counter');
+            if (!stack || !MEMORIES.length) return;
+
+            stack.innerHTML = '';
+            const total = MEMORIES.length;
+            if (counter) counter.textContent = `${(currentIndex % total) + 1} / ${total}`;
+
+            for (let i = Math.min(2, total - 1); i >= 0; i--) {
+                const idx = (currentIndex + i) % total;
+                const mem = MEMORIES[idx];
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                const rotate = i === 0 ? 0 : i === 1 ? 3 : -3;
+                const scale = 1 - i * 0.04;
+                const translateY = i * 8;
+                card.style.transform = `translateY(${translateY}px) scale(${scale}) rotate(${rotate}deg)`;
+                card.style.zIndex = String(10 - i);
+                card.innerHTML = `
+                    <img src="${mem.src}" alt="${mem.caption || 'ذكرياتنا'}" loading="lazy">
+                    <div class="memory-caption">${mem.caption || ''}</div>
+                `;
+
+                if (i === 0) {
+                    attachSwipeHandlers(card);
+                }
+                stack.appendChild(card);
+            }
+        }
+
+        function nextCard(direction = 1) {
+            const stack = document.getElementById('card-stack');
+            const topCard = stack ? stack.querySelector('.memory-card:last-child') : null;
+            if (topCard) {
+                topCard.style.transform = `translateX(${direction * 420}px) rotate(${direction * 18}deg)`;
+                topCard.style.opacity = '0';
+            }
+            setTimeout(() => {
+                currentIndex = (currentIndex + 1) % MEMORIES.length;
+                renderCardStack();
+            }, 260);
+        }
+
+        function attachSwipeHandlers(card) {
+            let startX = 0;
+            let currentX = 0;
+            let dragging = false;
+
+            card.addEventListener('pointerdown', (e) => {
+                dragging = true;
+                startX = e.clientX;
+                currentX = 0;
+                card.classList.add('dragging');
+                card.setPointerCapture(e.pointerId);
+            });
+
+            card.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                currentX = e.clientX - startX;
+                card.style.transform = `translateX(${currentX}px) rotate(${currentX * 0.05}deg)`;
+            });
+
+            card.addEventListener('pointerup', () => {
+                if (!dragging) return;
+                dragging = false;
+                card.classList.remove('dragging');
+                if (Math.abs(currentX) > 70) {
+                    nextCard(currentX > 0 ? 1 : -1);
+                } else if (Math.abs(currentX) < 8) {
+                    nextCard(1);
+                } else {
+                    card.style.transform = 'translateY(0) scale(1) rotate(0deg)';
+                }
+            });
+        }
+
+        // ============================================
+        // Live Counter & Special Dates
+        // ============================================
+        const START_DATE = new Date('2026-01-29T00:00:00');
+
+        function updateLiveCounter() {
+            const daysEl = document.getElementById('count-days');
+            const hoursEl = document.getElementById('count-hours');
+            const minsEl = document.getElementById('count-mins');
+            const secsEl = document.getElementById('count-secs');
+            if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+            const now = new Date();
+            let diff = Math.max(0, Math.floor((now - START_DATE) / 1000));
+
+            const days = Math.floor(diff / 86400);
+            diff %= 86400;
+            const hours = Math.floor(diff / 3600);
+            diff %= 3600;
+            const mins = Math.floor(diff / 60);
+            const secs = diff % 60;
+
+            daysEl.textContent = String(days);
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minsEl.textContent = String(mins).padStart(2, '0');
+            secsEl.textContent = String(secs).padStart(2, '0');
+        }
+
+        function renderSpecialDates() {
+            const list = document.getElementById('special-dates-list');
+            if (!list) return;
+            list.innerHTML = SPECIAL_DATES.map(item => `
+                <div class="special-date-card px-4 py-3 flex items-center justify-between text-sm">
+                    <span class="text-creamPaper/90 font-medium">${item.title}</span>
+                    <span class="text-goldAccent text-xs">${item.date}</span>
+                </div>
+            `).join('');
+        }
+
+        window.onload = function() {
+            resizeCanvas();
+            drawSnow();
+            renderCardStack();
+            updateLiveCounter();
+            setInterval(updateLiveCounter, 1000);
+            renderSpecialDates();
+        };
+    </script>
+</body>
+</html>
